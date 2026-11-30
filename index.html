@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827"><meta name="description" content="CargaNova Bolivia: accesorios tecnológicos.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-192.png">
+<title>CargaNova Bolivia | Tecnología útil</title>
+<style>
+:root{--ink:#101828;--muted:#667085;--blue:#315efb;--bg:#f6f8fc;--line:#e6eaf0;--green:#07865b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;color:var(--ink);background:#fff}
+header{height:72px;padding:0 max(5vw,20px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(12px);z-index:4}
+.brand{font-size:21px;font-weight:850;letter-spacing:-.8px}.brand span{color:var(--blue)}nav{display:flex;gap:22px;align-items:center}nav a{color:#344054;text-decoration:none;font-size:14px;font-weight:600}
+.wrap{max-width:1160px;margin:auto;padding:0 22px}.hero{background:linear-gradient(120deg,#101c35,#1d3d7b);color:#fff;padding:66px 0}
+.hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:35px;align-items:center}.eyebrow{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#9db9ff;font-weight:800}
+h1{font-size:clamp(38px,5vw,60px);line-height:1.02;letter-spacing:-2.3px;margin:15px 0}.hero p{color:#d4def3;line-height:1.7;max-width:550px}
+.hero-art{height:330px;border-radius:28px;background:radial-gradient(circle at 50% 42%,#dce8ff,#9bb8ef 60%,#34548f);display:grid;place-items:center}
+.disc{width:225px;height:225px;border-radius:50%;background:linear-gradient(145deg,#39475d,#080e19);border:9px solid #71809a;box-shadow:0 28px 60px #07142d80;display:grid;place-items:center;color:#c5d3eb;font-size:34px;font-weight:800;transform:rotate(-9deg)}
+.btn{border:0;border-radius:11px;padding:12px 17px;background:var(--blue);color:#fff;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.light{background:#fff;color:#183a91}.btn.outline{background:transparent;border:1px solid #cbd5e1;color:var(--ink)}
+section{padding:52px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px}.section-head h2{font-size:30px;letter-spacing:-1px;margin:5px 0}.muted{color:var(--muted);line-height:1.6}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}.product{border:1px solid var(--line);border-radius:19px;overflow:hidden;background:#fff}.product img{width:100%;height:210px;object-fit:cover;background:#eef2f8}.product-body{padding:18px}.product h3{margin:5px 0 8px}.price{font-size:25px;font-weight:850}.stock{font-size:12px;color:var(--green);font-weight:800}
+.product-body button{width:100%;margin-top:12px}.empty{padding:30px;text-align:center;background:var(--bg);border-radius:14px;color:var(--muted)}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.info{padding:20px;border:1px solid var(--line);border-radius:16px}.info b{display:block;margin-bottom:7px}
+footer{background:#101828;color:#d0d5dd;padding:32px 0;margin-top:20px;font-size:13px}
+.cartbar{position:fixed;bottom:16px;right:16px;background:#101828;color:#fff;border-radius:15px;padding:14px 18px;box-shadow:0 8px 30px #10182840;z-index:5}
+.notice{background:#fff8e7;border:1px solid #f2d18a;color:#78530b;padding:14px;border-radius:12px;font-size:13px;line-height:1.55;margin-top:20px}
+@media(max-width:760px){nav a:not(.adminlink){display:none}.hero-inner{grid-template-columns:1fr}.hero-art{height:250px}.products,.info-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="brand">Carga<span>Nova</span> Bolivia</div><nav><a href="#catalogo">Catálogo</a><a href="#nosotros">Nosotros</a><a class="adminlink" href="./admin.html">Administrar ↗</a></nav></header>
+<div class="hero"><div class="wrap hero-inner"><div><div class="eyebrow">Tecnología útil · La Paz, Bolivia</div><h1>Pequeños accesorios.<br>Grandes soluciones.</h1><p>Descubre accesorios tecnológicos seleccionados para hacer más práctico tu día. Explora el catálogo y conoce nuestros productos.</p><a class="btn light" href="#catalogo">Explorar catálogo</a></div><div class="hero-art"><div class="disc">Qi</div></div></div></div>
+<main class="wrap">
+<section id="catalogo"><div class="section-head"><div><div class="eyebrow" style="color:#315efb">Selección CargaNova</div><h2>Productos destacados</h2><div class="muted">Precios expresados en bolivianos (Bs).</div></div><button class="btn outline" onclick="loadProducts()">Actualizar catálogo</button></div><div id="products" class="products"><div class="empty">Cargando catálogo…</div></div><div class="notice">Tienda demostrativa para exposición académica. Los pedidos no se cobran ni se envían. Stock, precios y productos deben validarse antes de una actividad comercial real.</div></section>
+<section id="nosotros"><h2>Compra con información clara</h2><div class="info-grid"><div class="info"><b>Catálogo actualizado</b><span class="muted">Los administradores autorizados pueden modificar productos y precios.</span></div><div class="info"><b>Atención local</b><span class="muted">Proyecto académico desarrollado en La Paz, Bolivia.</span></div><div class="info"><b>Gestión compartida</b><span class="muted">El equipo puede mantener un inventario común desde el panel privado.</span></div></div></section>
+</main>
+<footer><div class="wrap"><b>CargaNova Bolivia</b><p>Proyecto académico grupal · Gestión 2026</p><p>Contacto demostrativo: ventas@carganova.example</p></div></footer>
+<div class="cartbar" id="cartbar">Carrito de muestra: <b id="cartcount">0</b> artículos</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<script>
+let cart=0, sb=null;
+if(window.CARGANOVA_CONFIG?.url && window.CARGANOVA_CONFIG?.anonKey && window.supabase){sb=window.supabase.createClient(CARGANOVA_CONFIG.url,CARGANOVA_CONFIG.anonKey);}
+const fallback=[{id:'demo1',name:'Cargador inalámbrico Qi 15 W',description:'Base de carga inalámbrica para dispositivos compatibles. Adaptador no incluido.',price:249,stock:50,image_url:'',active:true},{id:'demo2',name:'Cable USB-C reforzado',description:'Cable de carga y sincronización para dispositivos compatibles.',price:59,stock:35,image_url:'',active:true},{id:'demo3',name:'Soporte ajustable para celular',description:'Soporte compacto para escritorio y videollamadas.',price:79,stock:20,image_url:'',active:true}];
+function money(v){return 'Bs '+Number(v||0).toFixed(2)}
+function card(p){let img=p.image_url||'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&q=80';return `<article class="product"><img src="${img}" alt="${esc(p.name)}"><div class="product-body"><div class="stock">${Number(p.stock)>0?'● DISPONIBLE':'AGOTADO'} · ${Number(p.stock)} unidades</div><h3>${esc(p.name)}</h3><p class="muted">${esc(p.description||'')}</p><div class="price">${money(p.price)}</div><button class="btn" ${Number(p.stock)<=0?'disabled':''} onclick="addCart()">Añadir al carrito de muestra</button></div></article>`}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function loadProducts(){let list=fallback;if(sb){const {data,error}=await sb.from('products').select('*').eq('active',true).order('created_at',{ascending:false});if(!error&&data)list=data;}document.getElementById('products').innerHTML=list.length?list.map(card).join(''):'<div class="empty">Todavía no hay productos publicados.</div>';}
+function addCart(){cart++;document.getElementById('cartcount').textContent=cart;}
+loadProducts();
+if('serviceWorker'in navigator){addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}
+</script>
+</body></html>
